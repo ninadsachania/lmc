@@ -3,6 +3,16 @@
 
 WINDOW_TITLE :: "Little Man Computer";
 
+Lmc :: struct {
+    MEMORY_SIZE :: 100;
+    memory: [MEMORY_SIZE]u16;
+
+    accumulator:          u16;
+    program_counter:      u16;
+    instruction_register: u16;
+    address_register:     u16;
+}
+
 main :: () {
     SDL_Init(SDL_INIT_VIDEO);
 
