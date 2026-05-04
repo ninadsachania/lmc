@@ -1,7 +1,7 @@
 #load "imgui_sdl_gl.jai";
 // #import "Debug";
 
-WINDOW_TITLE :: "LMC";
+WINDOW_TITLE :: "Little Man Computer";
 
 main :: () {
     SDL_Init(SDL_INIT_VIDEO);
