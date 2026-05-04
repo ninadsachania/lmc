@@ -13,6 +13,25 @@ Lmc :: struct {
     address_register:     u16;
 }
 
+reset_registers :: (using chip: *Lmc) {
+    accumulator          = 0x0;
+    program_counter      = 0x0;
+    instruction_register = 0x0;
+    address_register     = 0x0;
+}
+
+reset_memory :: (using chip: *Lmc) {
+    // @Refactor: There must be a better of doing this. MUST BE!
+    for 0..memory.count-1 {
+        memory[it] = 0x0;
+    }
+}
+
+reset_all :: (chip: *Lmc) {
+    reset_registers(chip);
+    reset_memory(chip);
+}
+
 chip: Lmc;
 
 draw_menu_bar :: () {
@@ -23,19 +42,19 @@ draw_menu_bar :: () {
         if ImGui.BeginMenu("Reset") {
             // Reset registers.
             if ImGui.MenuItem("Reset Registers") {
-                print("@TODO: Reset Registers\n");
+                reset_registers(*chip);
             }
 
             // Reset memory.
             if ImGui.MenuItem("Reset Memory") {
-                print("@TODO: Reset Memory\n");
+                reset_memory(*chip);
             }
 
             ImGui.Separator();
 
             // Reset all.
             if ImGui.MenuItem("Reset All") {
-                print("@TODO: Reset All\n");
+                reset_all(*chip);
             }
 
             ImGui.EndMenu();
