@@ -36,6 +36,8 @@ BRA INPUT
 DONE,
 ];
 
+outputs: [..]string;
+
 #assert(SAMPLE_PROGRAMS.count == SAMPLE_PROGRAMS_CONTENTS.count);
 
 Lmc :: struct {
@@ -65,6 +67,8 @@ reset_memory :: (using chip: *Lmc) {
 reset_all :: (chip: *Lmc) {
     reset_registers(chip);
     reset_memory(chip);
+
+    array_reset(*outputs);
 }
 
 chip: Lmc;
@@ -173,11 +177,24 @@ draw_memory :: () {
     ImGui.End();
 }
 
+draw_output :: () {
+    color :: Vector4.{ 1.0, 1.0, 1.0, 1.0 };
+
+    ImGui.Begin("Output");
+
+    for outputs {
+        ImGui.TextColored(color, it);
+    }
+
+    ImGui.End();
+}
+
 draw_ui :: () {
     draw_menu_bar();
 
     draw_registers();
     draw_memory();
+    draw_output();
 }
 
 main :: () {
