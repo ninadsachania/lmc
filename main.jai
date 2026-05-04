@@ -3,6 +3,41 @@
 
 WINDOW_TITLE :: "Little Man Computer";
 
+SAMPLE_PROGRAMS :: string.[
+    "Add two numbers",
+    "Add three numbers",
+    "Infinite Loop",
+];
+
+SAMPLE_PROGRAMS_CONTENTS :: string.[
+    #string DONE
+INP
+STA 99
+INP
+ADD 99
+OUT
+HLT
+DONE,
+    #string DONE
+INP
+STA 99
+INP
+ADD 99
+STA 99
+INP
+ADD 99
+OUT
+HLT
+DONE,
+    #string DONE
+INPUT INP
+OUT
+BRA INPUT
+DONE,
+];
+
+#assert(SAMPLE_PROGRAMS.count == SAMPLE_PROGRAMS_CONTENTS.count);
+
 Lmc :: struct {
     MEMORY_SIZE :: 100;
     memory: [MEMORY_SIZE]u16;
@@ -55,6 +90,20 @@ draw_menu_bar :: () {
             // Reset all.
             if ImGui.MenuItem("Reset All") {
                 reset_all(*chip);
+            }
+
+            ImGui.EndMenu();
+        }
+
+        //
+        // Sample Programs.
+        //
+        if ImGui.BeginMenu("Sample Programs") {
+
+            for SAMPLE_PROGRAMS {
+                if ImGui.MenuItem(it.data) {
+                    print("@TODO: Load sample program '%' (index %).\n", it, it_index);
+                }
             }
 
             ImGui.EndMenu();
