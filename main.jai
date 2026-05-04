@@ -15,6 +15,36 @@ Lmc :: struct {
 
 chip: Lmc;
 
+draw_menu_bar :: () {
+    if ImGui.BeginMainMenuBar() {
+        //
+        // Reset.
+        //
+        if ImGui.BeginMenu("Reset") {
+            // Reset registers.
+            if ImGui.MenuItem("Reset Registers") {
+                print("@TODO: Reset Registers\n");
+            }
+
+            // Reset memory.
+            if ImGui.MenuItem("Reset Memory") {
+                print("@TODO: Reset Memory\n");
+            }
+
+            ImGui.Separator();
+
+            // Reset all.
+            if ImGui.MenuItem("Reset All") {
+                print("@TODO: Reset All\n");
+            }
+
+            ImGui.EndMenu();
+        }
+
+        ImGui.EndMainMenuBar();
+    }
+}
+
 draw_registers :: () {
     register_label_color :: Vector4.{ 1.0, 1.0, 1.0, 1.0 };
 
@@ -76,6 +106,8 @@ draw_memory :: () {
 }
 
 draw_ui :: () {
+    draw_menu_bar();
+
     draw_registers();
     draw_memory();
 }
