@@ -13,6 +13,48 @@ Lmc :: struct {
     address_register:     u16;
 }
 
+chip: Lmc;
+
+draw_registers :: () {
+    register_label_color :: Vector4.{ 1.0, 1.0, 1.0, 1.0 };
+
+    ImGui.Begin("Registers");
+
+    //
+    // Accumulator.
+    //
+    ImGui.TextColored(register_label_color, "Accumulator:");
+    ImGui.SameLine();
+    ImGui.Text("%", chip.accumulator);
+
+    //
+    // Program Counter.
+    //
+    ImGui.TextColored(register_label_color, "Program Counter:");
+    ImGui.SameLine();
+    ImGui.Text("%", chip.program_counter);
+
+    //
+    // Instruction Register.
+    //
+    ImGui.TextColored(register_label_color, "Instruction Register:");
+    ImGui.SameLine();
+    ImGui.Text("%", chip.instruction_register);
+
+    //
+    // Address Register.
+    //
+    ImGui.TextColored(register_label_color, "Address Register:");
+    ImGui.SameLine();
+    ImGui.Text("%", chip.address_register);
+
+    ImGui.End();
+}
+
+draw_ui :: () {
+    draw_registers();
+}
+
 main :: () {
     SDL_Init(SDL_INIT_VIDEO);
 
@@ -72,6 +114,8 @@ main :: () {
         ImGui_ImplSdl_NewFrame(window);
         // Start the frame. This call will update the io.WantCaptureMouse, io.WantCaptureKeyboard flag that you can use to dispatch inputs (or not) to your application.
         ImGui.NewFrame();
+
+        draw_ui();
 
         if ImGui.GetMouseCursor() == {
             case .Arrow;         SDL_SetCursor(cursor_arrow);
