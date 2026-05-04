@@ -51,8 +51,33 @@ draw_registers :: () {
     ImGui.End();
 }
 
+draw_memory :: () {
+    ImGui.Begin("Memory");
+
+    if ImGui.BeginTable("Memory", 2) {
+        ImGui.TableSetupColumn("Address");
+        ImGui.TableSetupColumn("Value");
+        ImGui.TableHeadersRow();
+
+        for row: 0..chip.memory.count-1 {
+            ImGui.TableNextRow();
+
+            ImGui.TableSetColumnIndex(0);
+            ImGui.Text("%", row);
+
+            ImGui.TableSetColumnIndex(1);
+            ImGui.Text("%", chip.memory[row]);
+        }
+
+        ImGui.EndTable();
+    }
+
+    ImGui.End();
+}
+
 draw_ui :: () {
     draw_registers();
+    draw_memory();
 }
 
 main :: () {
