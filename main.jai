@@ -37,6 +37,7 @@ DONE,
 ];
 
 outputs: [..]string;
+input: s16 = 0;
 
 #assert(SAMPLE_PROGRAMS.count == SAMPLE_PROGRAMS_CONTENTS.count);
 
@@ -189,12 +190,24 @@ draw_output :: () {
     ImGui.End();
 }
 
+draw_input :: () {
+    ImGui.Begin("Input");
+    ImGui.InputScalar("Input", .S16, *input);
+
+    if ImGui.Button("Enter") {
+        // @TODO: Do something here!
+        print("Input value: %\n", input);
+    }
+    ImGui.End();
+}
+
 draw_ui :: () {
     draw_menu_bar();
 
     draw_registers();
     draw_memory();
     draw_output();
+    draw_input();
 }
 
 main :: () {
