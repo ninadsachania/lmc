@@ -36,10 +36,13 @@ BRA INPUT
 DONE,
 ];
 
+#assert(SAMPLE_PROGRAMS.count == SAMPLE_PROGRAMS_CONTENTS.count);
+
 outputs: [..]string;
 input: s16 = 0;
 
-#assert(SAMPLE_PROGRAMS.count == SAMPLE_PROGRAMS_CONTENTS.count);
+assembler_buffer: [8192]u8;
+
 
 Lmc :: struct {
     MEMORY_SIZE :: 100;
@@ -201,6 +204,12 @@ draw_input :: () {
     ImGui.End();
 }
 
+draw_assembler :: () {
+    ImGui.Begin("Assembler");
+    ImGui.InputTextMultiline("Assembler", *assembler_buffer[0], assembler_buffer.count - 1, Vector2.{ -1, -1 });
+    ImGui.End();
+}
+
 draw_ui :: () {
     draw_menu_bar();
 
@@ -208,6 +217,7 @@ draw_ui :: () {
     draw_memory();
     draw_output();
     draw_input();
+    draw_assembler();
 }
 
 main :: () {
