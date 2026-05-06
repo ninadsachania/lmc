@@ -210,6 +210,18 @@ draw_assembler :: () {
     ImGui.End();
 }
 
+draw_controls :: () {
+    ImGui.Begin("Controls");
+    if ImGui.Button("Assemble") {
+        print("@TODO: Implement Assemble.\n");
+    }
+
+    if ImGui.Button("Execute") {
+        print("@TODO: Implement Execute.\n");
+    }
+    ImGui.End();
+}
+
 draw_ui :: () {
     draw_menu_bar();
 
@@ -218,6 +230,7 @@ draw_ui :: () {
     draw_output();
     draw_input();
     draw_assembler();
+    draw_controls();
 }
 
 main :: () {
