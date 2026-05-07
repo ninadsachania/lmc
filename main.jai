@@ -110,7 +110,23 @@ draw_menu_bar :: () {
 
             for SAMPLE_PROGRAMS {
                 if ImGui.MenuItem(it.data) {
-                    print("@TODO: Load sample program '%' (index %).\n", it, it_index);
+                    //
+                    // Clear the contents of assembler_buffer. This is **not** strictly
+                    // need, but I'm doing it just to be on the safer side. @Speed!
+                    //
+                    // -njs, 5 May 2026
+                    //
+                    for 0..assembler_buffer.count-1 {
+                        assembler_buffer[it] = 0;
+                    }
+                    
+                    // Next, we copy the program.
+                    for SAMPLE_PROGRAMS_CONTENTS[it_index] {
+                        assembler_buffer[it_index] = it; 
+                    }
+
+                    // We don't have to worry about adding a NULL character at the end since
+                    // we zeroed out the entire buffer above. Yay!
                 }
             }
 
