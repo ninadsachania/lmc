@@ -77,6 +77,32 @@ reset_all :: (chip: *Lmc) {
 
 chip: Lmc;
 
+assemble :: () {
+    // Reminds me of my first year CS classes... Simpler times. Sigh!
+    strlen :: (data: *u8) -> s64 {
+        length := 0;
+
+        while data.* != 0x0 {
+            data += 1;
+            length += 1;
+        }
+
+        return length;
+    }
+
+    length := strlen(*assembler_buffer[0]);
+
+    // Maybe I should just copy the string???
+    contents: string;
+    assert(contents.data == null);
+    assert(contents.count == 0);
+
+    contents.data  = *assembler_buffer[0];
+    contents.count = length;
+
+    print("Contents:\n---\n%\n---\n", contents); 
+}
+
 draw_menu_bar :: () {
     if ImGui.BeginMainMenuBar() {
         //
@@ -229,7 +255,7 @@ draw_assembler :: () {
 draw_controls :: () {
     ImGui.Begin("Controls");
     if ImGui.Button("Assemble") {
-        print("@TODO: Implement Assemble.\n");
+        assemble();
     }
 
     if ImGui.Button("Execute") {
