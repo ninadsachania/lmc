@@ -1,3 +1,4 @@
+#import "String";
 #load "imgui_sdl_gl.jai";
 // #import "Debug";
 
@@ -100,7 +101,58 @@ assemble :: () {
     contents.data  = *assembler_buffer[0];
     contents.count = length;
 
-    print("Contents:\n---\n%\n---\n", contents); 
+    program: [..]u16;
+
+    for split(contents, #char "\n") {
+        line := trim(it);
+
+        if line == "" then continue;
+
+        if line == "INP" {
+            array_add(*program, 901);
+        } else if line == "OUT" {
+            array_add(*program, 902);
+        } else if line == "HLT" {
+            array_add(*program, 0);
+        } else if starts_with(line, "STA") {
+            tokens := split(line, " ");
+            address := to_integer(tokens[1]);
+            array_add(*program, cast(u16) ((3 * 100) + address));
+        } else if starts_with(line, "LDA") {
+            tokens := split(line, " ");
+            address := to_integer(tokens[1]);
+            array_add(*program, cast(u16) ((5 * 100) + address));
+        } else if starts_with(line, "ADD") {
+            tokens := split(line, " ");
+            address := to_integer(tokens[1]);
+            array_add(*program, cast(u16) ((1 * 100) + address));
+        } else if starts_with(line, "SUB") {
+            tokens := split(line, " ");
+            address := to_integer(tokens[1]);
+            array_add(*program, cast(u16) ((2 * 100) + address));
+        } else if starts_with(line, "BRP") {
+            tokens := split(line, " ");
+            address := to_integer(tokens[1]);
+            array_add(*program, cast(u16) ((8 * 100) + address));
+        } else if starts_with(line, "BRZ") {
+            tokens := split(line, " ");
+            address := to_integer(tokens[1]);
+            array_add(*program, cast(u16) ((7 * 100) + address));
+        } else if starts_with(line, "BRZ") {
+            tokens := split(line, " ");
+            address := to_integer(tokens[1]);
+            array_add(*program, cast(u16) ((6 * 100) + address));
+        } else {
+            assert(false);
+        }
+    }
+
+    // Load the program into memory.
+    for program {
+        chip.memory[it_index] = it;
+    }
+
+    free(program.data);
 }
 
 draw_menu_bar :: () {
@@ -255,6 +307,7 @@ draw_assembler :: () {
 draw_controls :: () {
     ImGui.Begin("Controls");
     if ImGui.Button("Assemble") {
+        reset_all(*chip);
         assemble();
     }
 
